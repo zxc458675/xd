@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <wchar.h>
-#define URL L"https://example.com"
+#define URL L"https://drive.google.com/file/d/19O0-JEIS9Z9nR7KdAREjyp9obvmt-mQQ/view?usp=sharing"
 static HWND edit, msg, lnk;
 static HFONT font, ufont;
 LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
@@ -44,7 +44,7 @@ int WINAPI wWinMain(HINSTANCE i, HINSTANCE p, PWSTR cmd, int show) {
     edit = add(h, L"EDIT", L"", WS_BORDER|WS_TABSTOP|ES_CENTER|ES_AUTOHSCROLL, 62, 30, 101);
     add(h, L"BUTTON", L"OK", WS_TABSTOP|BS_DEFPUSHBUTTON, 105, 34, IDOK);
     msg = add(h, L"STATIC", L"", SS_CENTER, 155, 28, 0);
-    lnk = add(h, L"STATIC", URL, SS_CENTER|SS_NOTIFY, 190, 28, 100);
+    lnk = add(h, L"STATIC", L"Открыть ссылку", SS_CENTER|SS_NOTIFY, 190, 28, 100);
     SendMessageW(lnk, WM_SETFONT, (WPARAM)ufont, TRUE);
     ShowWindow(lnk, SW_HIDE);
     ShowWindow(h, show); SetFocus(edit);
